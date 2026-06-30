@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lección 21: Sujeto y Predicado - Colegio Escolaris</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        escolaris: {
+                            orange: '#db6015',
+                            yellow: '#f7be00',
+                            blueDark: '#244b5a',
+                            brick: '#993921',
+                            blueLight: '#f0f8ff',
+                            white: '#ffffff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'Tahoma', 'Geneva', 'Verdana', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Deshabilitar selección de texto para emular aplicación nativa */
+        body {
+            user-select: none;
+            -webkit-user-select: none;
+            background-color: #0f172a;
+        }
+        /* Transiciones suaves para diapositivas */
+        .slide {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .slide.hidden-slide {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+            position: absolute;
+        }
+        .slide.active-slide {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-height-screen overflow-hidden p-0 sm:p-4 md:p-8 min-h-screen">
+
+    <!-- Contenedor Principal Adaptable (Relación de aspecto 16:9 ideal para iframe) -->
+    <div class="relative w-full max-w-5xl aspect-[16/9] bg-escolaris-blueLight rounded-2xl shadow-2xl overflow-hidden border-4 border-escolaris-blueDark flex flex-col justify-between">
+        
+        <!-- Franja superior de marca Escolaris -->
+        <header class="bg-escolaris-blueDark text-white px-6 py-3 flex justify-between items-center z-10 shadow-md">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-escolaris-orange flex items-center justify-center font-bold text-white text-sm">E</div>
+                <span class="font-bold tracking-wider text-sm sm:text-base uppercase">Colegio Escolaris</span>
+            </div>
+            <div class="text-xs sm:text-sm bg-escolaris-orange/20 border border-escolaris-orange/40 px-3 py-1 rounded-full text-escolaris-yellow font-semibold">
+                Comunicación y Lenguaje • 6° Primaria
+            </div>
+            <div class="text-xs sm:text-sm text-gray-300 font-medium">
+                Lección 21: <span class="text-white font-bold">Sujeto y Predicado</span>
+            </div>
+        </header>
+
+        <!-- Botones de Navegación Lateral Absolutos -->
+        <button onclick="prevSlide()" id="prevBtn" class="absolute left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-escolaris-blueDark/90 hover:bg-escolaris-orange text-white border-2 border-escolaris-yellow flex items-center justify-center transition-all duration-300 shadow-lg cursor-pointer disabled:opacity-30 disabled:pointer-events-none" aria-label="Diapositiva anterior">
+            <i class="fa-solid fa-chevron-left text-xl"></i>
+        </button>
+        <button onclick="nextSlide()" id="nextBtn" class="absolute right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-escolaris-blueDark/90 hover:bg-escolaris-orange text-white border-2 border-escolaris-yellow flex items-center justify-center transition-all duration-300 shadow-lg cursor-pointer disabled:opacity-30 disabled:pointer-events-none" aria-label="Siguiente diapositiva">
+            <i class="fa-solid fa-chevron-right text-xl"></i>
+        </button>
+
+        <!-- Contenido Dinámico de Slides -->
+        <main class="flex-1 relative flex items-center justify-center p-6 sm:p-12">
+            
+            <!-- 1️⃣ PORTADA MOTIVADORA -->
+            <section id="slide-1" class="slide active-slide w-full h-full flex flex-col justify-center items-center text-center">
+                <span class="text-escolaris-orange font-bold text-lg sm:text-xl tracking-widest mb-1 uppercase">¡Bienvenido a tu aventura de hoy!</span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-escolaris-blueDark leading-tight">
+                    El Sujeto y el <span class="text-escolaris-orange">Predicado</span>
+                </h1>
+                <p class="text-gray-600 mt-4 text-base sm:text-lg max-w-2xl">
+                    Las palabras en las oraciones forman un gran equipo de fútbol. ¡Hoy aprenderemos a identificar quién mete los goles y quién hace las jugadas!
+                </p>
+                <!-- Ilustración Vectorial SVG Educativa -->
+                <div class="mt-6 w-48 h-48 sm:w-56 sm:h-56 text-escolaris-orange flex items-center justify-center bg-white rounded-full shadow-inner border border-gray-100">
+                    <svg viewBox="0 0 200 200" class="w-40 h-40" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="100" r="80" fill="#f0f8ff" />
+                        <rect x="50" y="70" width="100" height="70" rx="10" fill="#244b5a" />
+                        <circle cx="100" cy="50" r="20" fill="#f7be00" />
+                        <line x1="100" y1="70" x2="100" y2="120" stroke="#db6015" stroke-width="8" />
+                        <rect x="70" y="90" width="60" height="30" rx="5" fill="#db6015" />
+                        <circle cx="85" cy="105" r="5" fill="#fff" />
+                        <circle cx="115" cy="105" r="5" fill="#fff" />
+                    </svg>
+                </div>
+                <div class="mt-6 inline-flex items-center gap-2 bg-escolaris-yellow text-escolaris-blueDark font-bold px-6 py-2 rounded-full text-sm animate-pulse shadow">
+                    Haz clic en la flecha de la derecha para comenzar <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </section>
+
+            <!-- 2️⃣ OBJETIVOS DE APRENDIZAJE -->
+            <section id="slide-2" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <h2 class="text-3xl font-extrabold text-escolaris-blueDark border-l-8 border-escolaris-yellow pl-4 mb-6">
+                    Tus Súper Poderes de Hoy
+                </h2>
+                <p class="text-gray-600 text-base sm:text-lg mb-8">Al terminar esta emocionante guía interactiva, tú podrás:</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl border-b-4 border-escolaris-orange shadow-md flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-escolaris-orange/10 flex items-center justify-center text-escolaris-orange mb-4">
+                            <i class="fa-solid fa-user-tag text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-escolaris-blueDark text-lg mb-2">Señalar el Sujeto</h3>
+                        <p class="text-gray-500 text-sm">Descubrir de quién o de qué estamos hablando en cualquier oración.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border-b-4 border-escolaris-blueDark shadow-md flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-escolaris-blueDark/10 flex items-center justify-center text-escolaris-blueDark mb-4">
+                            <i class="fa-solid fa-gears text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-escolaris-blueDark text-lg mb-2">Explicar el Predicado</h3>
+                        <p class="text-gray-500 text-sm">Identificar qué acción realiza el sujeto o qué se dice sobre él de forma rápida.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border-b-4 border-escolaris-yellow shadow-md flex flex-col items-center text-center">
+                        <div class="w-12 h-12 rounded-full bg-escolaris-yellow/10 flex items-center justify-center text-escolaris-yellow mb-4">
+                            <i class="fa-solid fa-puzzle-piece text-2xl"></i>
+                        </div>
+                        <h3 class="font-bold text-escolaris-blueDark text-lg mb-2">Conectar Ambos</h3>
+                        <p class="text-gray-500 text-sm">Comprender la regla de oro: la concordancia obligatoria en número y persona.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3️⃣ ACTIVACIÓN DE CONOCIMIENTOS PREVIOS -->
+            <section id="slide-3" class="slide hidden-slide w-full h-full flex flex-col justify-center items-center text-center">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mb-4">Pensemos un momento... 🧠</h2>
+                <p class="text-gray-600 max-w-xl text-sm sm:text-base mb-6">
+                    Lee la siguiente oración en voz alta e intenta adivinar las dos partes principales haciendo clic sobre los botones interactivos.
+                </p>
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 max-w-3xl w-full">
+                    <p class="text-2xl sm:text-3xl font-bold text-escolaris-blueDark tracking-wide leading-relaxed mb-6">
+                        "El astuto detective resolvió el difícil misterio."
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button onclick="revealPrevios('sujeto')" class="px-6 py-3 bg-escolaris-orange hover:bg-escolaris-orange/90 text-white font-bold rounded-xl shadow transition-transform transform active:scale-95 flex items-center gap-2 justify-center">
+                            <i class="fa-solid fa-circle-question"></i> ¿De quién se habla?
+                        </button>
+                        <button onclick="revealPrevios('predicado')" class="px-6 py-3 bg-escolaris-blueDark hover:bg-escolaris-blueDark/90 text-white font-bold rounded-xl shadow transition-transform transform active:scale-95 flex items-center gap-2 justify-center">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> ¿Qué hizo?
+                        </button>
+                    </div>
+                    <div id="previos-feedback" class="mt-6 h-12 text-lg font-semibold text-escolaris-brick animate-bounce"></div>
+                </div>
+            </section>
+
+            <!-- 4️⃣ PALABRAS CLAVE -->
+            <section id="slide-4" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <h2 class="text-3xl font-extrabold text-escolaris-blueDark border-l-8 border-escolaris-yellow pl-4 mb-6">
+                    Términos Clave
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded-xl border-l-4 border-escolaris-orange shadow-sm">
+                            <h3 class="font-bold text-escolaris-orange text-lg">Sujeto (S)</h3>
+                            <p class="text-gray-600 text-sm">Persona, animal, objeto o concepto del cual afirmamos o negamos algo.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border-l-4 border-escolaris-blueDark shadow-sm">
+                            <h3 class="font-bold text-escolaris-blueDark text-lg">Predicado (P)</h3>
+                            <p class="text-gray-600 text-sm">Lo que se dice o se predica de ese sujeto. Su elemento principal es siempre un verbo conjugado.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border-l-4 border-escolaris-yellow shadow-sm">
+                            <h3 class="font-bold text-escolaris-yellow-600 text-lg">Núcleo (N)</h3>
+                            <p class="text-gray-600 text-sm">La palabra clave central: un sustantivo para el sujeto y un verbo para el predicado.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col items-center justify-center p-6 bg-escolaris-blueDark text-white rounded-xl text-center shadow-lg">
+                        <i class="fa-solid fa-key text-5xl text-escolaris-yellow mb-4"></i>
+                        <h4 class="text-xl font-bold mb-2">¡Súper Regla Escolaris!</h4>
+                        <p class="text-sm text-gray-200">
+                            Para que una oración sea correcta, el núcleo del sujeto y el núcleo del predicado deben tener la misma persona (1ª, 2ª o 3ª) y número (singular o plural). ¡Nunca van separados!
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5️⃣ CONTENIDO PRINCIPAL -->
+            <section id="slide-5" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <h2 class="text-3xl font-extrabold text-escolaris-blueDark border-l-8 border-escolaris-yellow pl-4 mb-6">
+                    ¿Cómo Identificarlos Fácilmente?
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Sujeto Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-escolaris-orange flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-escolaris-orange uppercase tracking-wider">Paso 1: El Sujeto</span>
+                            <h3 class="text-xl font-bold text-escolaris-blueDark mt-1 mb-3">Pregúntale al verbo "¿Quién?" o "¿Quiénes?"</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                Primero localiza la acción. Luego, pregúntale quién la realiza. El resultado de la pregunta siempre será el sujeto de la oración.
+                            </p>
+                        </div>
+                        <div class="bg-escolaris-blueLight p-3 rounded-lg border border-escolaris-orange/20">
+                            <span class="text-xs font-bold text-gray-400 block">EJEMPLO TRADICIONAL</span>
+                            <p class="text-sm font-semibold text-escolaris-blueDark">
+                                <span class="text-escolaris-orange font-bold">Mis tíos</span> viajaron a Petén ayer.
+                            </p>
+                            <span class="text-xs text-gray-500 italic">¿Quiénes viajaron? = Mis tíos (Sujeto).</span>
+                        </div>
+                    </div>
+
+                    <!-- Predicado Card -->
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-t-8 border-escolaris-blueDark flex flex-col justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-escolaris-blueDark uppercase tracking-wider">Paso 2: El Predicado</span>
+                            <h3 class="text-xl font-bold text-escolaris-blueDark mt-1 mb-3">Pregunta "¿Qué hace?" o "¿Cómo es?" el sujeto</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-4">
+                                Todo lo que resta de la oración a partir de la acción principal (incluyéndola) forma el predicado de la estructura oracional.
+                            </p>
+                        </div>
+                        <div class="bg-escolaris-blueLight p-3 rounded-lg border border-escolaris-blueDark/20">
+                            <span class="text-xs font-bold text-gray-400 block">EJEMPLO TRADICIONAL</span>
+                            <p class="text-sm font-semibold text-escolaris-blueDark">
+                                Mis tíos <span class="text-escolaris-blueDark underline decoration-2 decoration-escolaris-yellow">viajaron a Petén ayer</span>.
+                            </p>
+                            <span class="text-xs text-gray-500 italic">¿Qué hicieron mis tíos? = viajaron a Petén ayer (Predicado).</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6️⃣ EXPLORACIÓN VISUAL -->
+            <section id="slide-6" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <h2 class="text-3xl font-extrabold text-escolaris-blueDark border-l-8 border-escolaris-yellow pl-4 mb-4">
+                    Exploración de la Estructura 🔍
+                </h2>
+                <p class="text-gray-600 text-sm sm:text-base mb-6">
+                    Haz clic en los círculos parpadeantes de la oración interactiva para desarmar y explorar la estructura oracional en tiempo real.
+                </p>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-lg border border-gray-100 flex flex-col justify-between flex-1">
+                    <!-- Oración grande interactiva -->
+                    <div class="flex flex-wrap justify-center items-center gap-4 py-6 text-xl sm:text-3xl font-bold text-escolaris-blueDark text-center">
+                        <div class="relative group cursor-pointer" onclick="explorePart('sujeto-exp')">
+                            <span class="border-b-4 border-dashed border-escolaris-orange pb-1 hover:text-escolaris-orange">Los valientes bomberos</span>
+                            <span class="absolute -top-3 -right-3 flex h-5 w-5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-escolaris-orange opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-5 w-5 bg-escolaris-orange text-[10px] text-white items-center justify-center font-bold">S</span>
+                            </span>
+                        </div>
+                        
+                        <div class="relative group cursor-pointer" onclick="explorePart('predicado-exp')">
+                            <span class="border-b-4 border-dashed border-escolaris-blueDark pb-1 hover:text-escolaris-blueDark">apagaron el fuego rápidamente.</span>
+                            <span class="absolute -top-3 -right-3 flex h-5 w-5">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-escolaris-blueDark opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-5 w-5 bg-escolaris-blueDark text-[10px] text-white items-center justify-center font-bold">P</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Panel de explicación interactivo cambiante -->
+                    <div id="explore-panel" class="bg-escolaris-blueLight p-4 rounded-xl border border-dashed border-escolaris-yellow flex items-center gap-4 transition-all duration-300">
+                        <div class="text-3xl text-escolaris-orange"><i class="fa-solid fa-circle-info"></i></div>
+                        <div>
+                            <h4 id="explore-title" class="font-bold text-escolaris-blueDark text-lg">Haz clic en las etiquetas flotantes (S o P)</h4>
+                            <p id="explore-desc" class="text-gray-600 text-sm">Explora las funciones sintácticas de cada parte para descubrir su papel en la oración.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7️⃣ ACTIVIDAD DE COMPRENSIÓN (SELECCIÓN MÚLTIPLE) -->
+            <section id="slide-7" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <div class="text-center mb-4">
+                    <span class="bg-escolaris-orange text-white text-xs uppercase px-3 py-1 rounded-full font-bold">Desafío Rápido 1</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">Identifica la Parte Solicitada</h2>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between flex-1">
+                    <div class="text-center my-2">
+                        <p class="text-gray-500 text-sm">Encuentra el <strong class="text-escolaris-orange">SUJETO</strong> en esta oración:</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-escolaris-blueDark bg-escolaris-blueLight py-3 px-6 rounded-xl inline-block mt-2">
+                            "Ayer por la tarde, <span class="underline decoration-escolaris-orange decoration-dashed">aquellas aves coloridas</span> volaron hacia el sur."
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <button onclick="checkQuestion1(false)" class="p-4 bg-gray-50 hover:bg-escolaris-yellow/20 border-2 border-gray-200 hover:border-escolaris-yellow rounded-xl text-left font-semibold text-gray-700 transition-all duration-200 flex items-center justify-between">
+                            <span>Ayer por la tarde</span>
+                            <i class="fa-regular fa-circle text-gray-300"></i>
+                        </button>
+                        <button onclick="checkQuestion1(true)" class="p-4 bg-gray-50 hover:bg-escolaris-yellow/20 border-2 border-gray-200 hover:border-escolaris-yellow rounded-xl text-left font-semibold text-gray-700 transition-all duration-200 flex items-center justify-between">
+                            <span>aquellas aves coloridas</span>
+                            <i class="fa-regular fa-circle text-gray-300"></i>
+                        </button>
+                        <button onclick="checkQuestion1(false)" class="p-4 bg-gray-50 hover:bg-escolaris-yellow/20 border-2 border-gray-200 hover:border-escolaris-yellow rounded-xl text-left font-semibold text-gray-700 transition-all duration-200 flex items-center justify-between">
+                            <span>volaron hacia el sur</span>
+                            <i class="fa-regular fa-circle text-gray-300"></i>
+                        </button>
+                        <button onclick="checkQuestion1(false)" class="p-4 bg-gray-50 hover:bg-escolaris-yellow/20 border-2 border-gray-200 hover:border-escolaris-yellow rounded-xl text-left font-semibold text-gray-700 transition-all duration-200 flex items-center justify-between">
+                            <span>hacia el sur</span>
+                            <i class="fa-regular fa-circle text-gray-300"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8️⃣ JUEGO EDUCATIVO (CLASIFICAR / IDENTIFICAR) -->
+            <section id="slide-8" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <div class="text-center mb-4">
+                    <span class="bg-escolaris-blueDark text-white text-xs uppercase px-3 py-1 rounded-full font-bold">Mini-Juego Veloz 2</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">¿Sujeto o Predicado? 🎯</h2>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between flex-1">
+                    <p class="text-center text-gray-600 text-sm max-w-xl mx-auto">
+                        Observa la sección destacada en color y decide rápidamente con un toque qué elemento sintáctico representa.
+                    </p>
+                    
+                    <div class="text-center my-6">
+                        <span class="text-xs font-bold text-gray-400 block uppercase mb-1">Frase del Desafío</span>
+                        <div class="text-xl sm:text-2xl font-extrabold text-escolaris-blueDark">
+                            "Los científicos espaciales <span class="bg-escolaris-yellow px-3 py-1 rounded-lg text-escolaris-brick border border-escolaris-orange/30">diseñaron un satélite inteligente</span>."
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 max-w-md mx-auto w-full">
+                        <button onclick="checkGame(false)" class="flex-1 py-4 bg-escolaris-orange hover:bg-escolaris-orange/90 text-white font-bold rounded-xl shadow transition-transform transform active:scale-95 flex flex-col items-center justify-center gap-2">
+                            <i class="fa-solid fa-user text-2xl"></i>
+                            <span>Sujeto</span>
+                        </button>
+                        <button onclick="checkGame(true)" class="flex-1 py-4 bg-escolaris-blueDark hover:bg-escolaris-blueDark/90 text-white font-bold rounded-xl shadow transition-transform transform active:scale-95 flex flex-col items-center justify-center gap-2">
+                            <i class="fa-solid fa-clapperboard text-2xl"></i>
+                            <span>Predicado</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 9️⃣ APLICACIÓN PRÁCTICA -->
+            <section id="slide-9" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <h2 class="text-3xl font-extrabold text-escolaris-blueDark border-l-8 border-escolaris-yellow pl-4 mb-6">
+                    ¿Y esto de qué me sirve en la vida? 🚀
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded-xl shadow-sm flex gap-3">
+                            <div class="text-escolaris-orange text-2xl"><i class="fa-solid fa-pen-fancy"></i></div>
+                            <div>
+                                <h3 class="font-bold text-escolaris-blueDark text-base">Escribir sin malentendidos</h3>
+                                <p class="text-gray-500 text-xs">Al dominar el sujeto y el predicado, evitas escribir frases sin sentido que confundan a tus lectores.</p>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl shadow-sm flex gap-3">
+                            <div class="text-escolaris-yellow-600 text-2xl"><i class="fa-solid fa-graduation-cap"></i></div>
+                            <div>
+                                <h3 class="font-bold text-escolaris-blueDark text-base">Aprender nuevos idiomas fácilmente</h3>
+                                <p class="text-gray-500 text-xs">El inglés, francés y otros idiomas se estructuran igual. ¡Saber esto te dará súper ventajas en tus clases!</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-escolaris-blueDark text-white p-6 rounded-2xl shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 opacity-10 text-9xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-3 text-escolaris-yellow">¡Reto Express!</h4>
+                        <p class="text-sm text-gray-200 leading-relaxed mb-4">
+                            Imagina que estás chateando con un amigo. Si solo escribes el predicado: <br>
+                            <span class="text-escolaris-yellow font-bold">"...comerá pastel de chocolate mañana."</span><br>
+                            Tu amigo se quedará confundido pensando: ¿Quién se lo comerá? ¡Le falta el sujeto!
+                        </p>
+                        <span class="text-xs bg-escolaris-orange px-3 py-1 rounded-full font-bold">¡La comunicación requiere de ambos!</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 🔟 REPASO FINAL (3 PREGUNTAS CLAVE) -->
+            <section id="slide-10" class="slide hidden-slide w-full h-full flex flex-col justify-center">
+                <div class="text-center mb-4">
+                    <span class="bg-escolaris-yellow text-escolaris-blueDark text-xs uppercase px-3 py-1 rounded-full font-bold">Comprobación de Aprendizaje</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-escolaris-blueDark mt-2">Repaso Exprés</h2>
+                </div>
+                
+                <!-- Tarjeta interactiva de trivia que muta usando Javascript -->
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-gray-100 flex flex-col justify-between flex-1">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-xs font-bold text-gray-400 uppercase tracking-widest" id="quiz-progress">Pregunta 1 de 3</span>
+                        <span id="quiz-score" class="text-xs font-bold text-escolaris-orange">Aciertos: 0/3</span>
+                    </div>
+
+                    <!-- Contenedor dinámico de la pregunta -->
+                    <div id="quiz-question-box" class="text-center my-4">
+                        <!-- Se llena con JS -->
+                    </div>
+
+                    <!-- Contenedor dinámico de respuestas -->
+                    <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                        <!-- Se llena con JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1️⃣1️⃣ METACOGNICIÓN -->
+            <section id="slide-11" class="slide hidden-slide w-full h-full flex flex-col justify-center items-center text-center">
+                <h2 class="text-3xl font-extrabold text-escolaris-blueDark mb-4">Autoevaluación Consciente 🔍</h2>
+                <p class="text-gray-600 max-w-xl text-sm sm:text-base mb-8">
+                    Haz clic en los engranajes mentales para reflexionar sobre tus logros del día de hoy.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+                    <div onclick="flipCard('meta-1')" id="meta-1" class="bg-white p-6 rounded-2xl border-2 border-dashed border-escolaris-orange shadow-md cursor-pointer transform hover:-translate-y-1 transition-all flex flex-col items-center justify-center h-44 text-center">
+                        <div class="text-escolaris-orange text-3xl mb-2"><i class="fa-solid fa-brain"></i></div>
+                        <h4 class="font-bold text-escolaris-blueDark text-sm mb-1">¿Qué aprendí hoy?</h4>
+                        <p class="text-xs text-gray-500 font-medium" id="meta-1-text">Toca para descubrir tu progreso intelectual.</p>
+                    </div>
+
+                    <div onclick="flipCard('meta-2')" id="meta-2" class="bg-white p-6 rounded-2xl border-2 border-dashed border-escolaris-blueDark shadow-md cursor-pointer transform hover:-translate-y-1 transition-all flex flex-col items-center justify-center h-44 text-center">
+                        <div class="text-escolaris-blueDark text-3xl mb-2"><i class="fa-solid fa-shield-heart"></i></div>
+                        <h4 class="font-bold text-escolaris-blueDark text-sm mb-1">¿Qué me costó más?</h4>
+                        <p class="text-xs text-gray-500 font-medium" id="meta-2-text">Toca para reflexionar sobre los desafíos.</p>
+                    </div>
+
+                    <div onclick="flipCard('meta-3')" id="meta-3" class="bg-white p-6 rounded-2xl border-2 border-dashed border-escolaris-yellow shadow-md cursor-pointer transform hover:-translate-y-1 transition-all flex flex-col items-center justify-center h-44 text-center">
+                        <div class="text-escolaris-yellow-600 text-3xl mb-2"><i class="fa-solid fa-compass-drafting"></i></div>
+                        <h4 class="font-bold text-escolaris-blueDark text-sm mb-1">¿Cómo lo aplicaré?</h4>
+                        <p class="text-xs text-gray-500 font-medium" id="meta-3-text">Toca para visualizar la aplicación de hoy.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1️⃣2️⃣ CIERRE Y RECONOCIMIENTO -->
+            <section id="slide-12" class="slide hidden-slide w-full h-full flex flex-col justify-center items-center text-center">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-escolaris-blueDark">¡Excelente Trabajo! 🎉</h1>
+                <p class="text-escolaris-orange font-bold text-lg sm:text-xl mt-2 tracking-wide">Completaste la guía interactiva satisfactoriamente</p>
+                <p class="text-gray-500 text-sm max-w-md mt-2">
+                    Has aprendido las reglas de oro del sujeto, el predicado y la concordancia oracional. ¡Eres increíble!
+                </p>
+
+                <!-- Insignia del logro virtual del Colegio Escolaris -->
+                <div class="relative mt-6 flex justify-center items-center">
+                    <!-- Sello escolar animado -->
+                    <div class="w-32 h-32 bg-escolaris-yellow border-4 border-white rounded-full flex items-center justify-center shadow-xl animate-bounce relative z-10">
+                        <i class="fa-solid fa-award text-escolaris-blueDark text-6xl"></i>
+                    </div>
+                    <!-- Decoraciones en órbita -->
+                    <div class="absolute w-40 h-40 border-2 border-dashed border-escolaris-orange rounded-full animate-spin"></div>
+                </div>
+
+                <div class="mt-6">
+                    <span class="inline-block bg-escolaris-blueDark text-white font-bold text-sm px-6 py-2 rounded-full shadow-md">
+                        Inspección Completada • Colegio Escolaris
+                    </span>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer / Indicador de Progreso general -->
+        <footer class="bg-gray-100 border-t border-gray-200 px-6 py-3 flex justify-between items-center text-xs sm:text-sm text-gray-500 z-10">
+            <div>
+                Progreso del Libro Digital: <span id="progress-percentage" class="font-bold text-escolaris-blueDark">8%</span>
+            </div>
+            <!-- Barra de progreso visual inferior -->
+            <div class="w-1/2 bg-gray-200 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-escolaris-orange h-full rounded-full transition-all duration-300" style="width: 8.33%"></div>
+            </div>
+            <div id="slide-counter">
+                Diapositiva 1 de 12
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- MODAL DE RETROALIMENTACIÓN INMEDIATA -->
+    <div id="feedback-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+        <div id="feedback-card" class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full border-t-8 text-center flex flex-col items-center transform scale-95 transition-all duration-300">
+            <!-- Icono dinámico -->
+            <div id="feedback-icon" class="text-6xl mb-4"></div>
+            <!-- Título dinámico -->
+            <h3 id="feedback-title" class="text-2xl font-bold text-escolaris-blueDark mb-2"></h3>
+            <!-- Mensaje descriptivo descriptivo -->
+            <p id="feedback-message" class="text-gray-600 mb-6 text-sm sm:text-base leading-relaxed"></p>
+            <!-- Botón de acción para reintentar o seguir -->
+            <button id="feedback-action-btn" class="w-full py-3 bg-escolaris-orange hover:bg-escolaris-orange/90 text-white font-bold rounded-xl shadow transition-transform transform active:scale-95 text-lg cursor-pointer">
+                Intentar de nuevo
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Variables de estado globales
+        let currentSlideIndex = 1;
+        const totalSlidesCount = 12;
+
+        // Elementos del DOM de navegación
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slide-counter');
+        const progressPercent = document.getElementById('progress-percentage');
+        const progressBar = document.getElementById('progress-bar');
+
+        // Función de inicialización
+        window.addEventListener('load', () => {
+            updateNavigation();
+            initQuiz();
+        });
+
+        // Control de navegación
+        function showSlide(index) {
+            // Validar límites
+            if (index < 1 || index > totalSlidesCount) return;
+
+            // Transición limpia de clases de visibilidad
+            const currentSlide = document.getElementById(`slide-${currentSlideIndex}`);
+            const nextSlide = document.getElementById(`slide-${index}`);
+
+            if (currentSlide && nextSlide) {
+                currentSlide.classList.remove('active-slide');
+                currentSlide.classList.add('hidden-slide');
+
+                nextSlide.classList.remove('hidden-slide');
+                nextSlide.classList.add('active-slide');
+
+                currentSlideIndex = index;
+                updateNavigation();
+            }
+        }
+
+        function prevSlide() {
+            showSlide(currentSlideIndex - 1);
+        }
+
+        function nextSlide() {
+            showSlide(currentSlideIndex + 1);
+        }
+
+        function updateNavigation() {
+            // Actualizar estados de botones de flechas laterales
+            prevBtn.disabled = currentSlideIndex === 1;
+            nextBtn.disabled = currentSlideIndex === totalSlidesCount;
+
+            // Actualizar indicadores de progreso
+            slideCounter.textContent = `Diapositiva ${currentSlideIndex} de ${totalSlidesCount}`;
+            const percentage = Math.round((currentSlideIndex / totalSlidesCount) * 100);
+            progressPercent.textContent = `${percentage}%`;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        // Activación de conocimientos previos interactivo
+        function revealPrevios(part) {
+            const feedbackEl = document.getElementById('previos-feedback');
+            if (part === 'sujeto') {
+                feedbackEl.innerHTML = '¡Excelente! <span class="text-escolaris-orange">"El astuto detective"</span> realiza la acción.';
+            } else {
+                feedbackEl.innerHTML = '¡Exacto! <span class="text-escolaris-blueDark">"resolvió el difícil misterio"</span> nos dice qué hizo.';
+            }
+        }
+
+        // Exploración de componentes sintácticos interactivo
+        function explorePart(part) {
+            const panel = document.getElementById('explore-panel');
+            const title = document.getElementById('explore-title');
+            const desc = document.getElementById('explore-desc');
+
+            if (part === 'sujeto-exp') {
+                panel.className = "bg-escolaris-orange/10 p-4 rounded-xl border border-dashed border-escolaris-orange flex items-center gap-4 transition-all duration-300";
+                title.textContent = "Sujeto: Los valientes bomberos";
+                title.className = "font-bold text-escolaris-orange text-lg";
+                desc.textContent = "Indica los personajes que realizan la acción de apagar el fuego. El sustantivo central es 'bomberos' (Núcleo).";
+            } else if (part === 'predicado-exp') {
+                panel.className = "bg-escolaris-blueDark/10 p-4 rounded-xl border border-dashed border-escolaris-blueDark flex items-center gap-4 transition-all duration-300";
+                title.textContent = "Predicado: apagaron el fuego rápidamente.";
+                title.className = "font-bold text-escolaris-blueDark text-lg";
+                desc.textContent = "Corresponde a la acción física y el modo. Su núcleo obligatorio es el verbo conjugado 'apagaron'.";
+            }
+        }
+
+        // Sistema unificado de feedback modal sin usar alertas nativas
+        function showFeedback(success, title, message, actionText, actionCallback) {
+            const modal = document.getElementById('feedback-modal');
+            const card = document.getElementById('feedback-card');
+            const icon = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const msgEl = document.getElementById('feedback-message');
+            const btn = document.getElementById('feedback-action-btn');
+
+            // Reset classes
+            card.className = "bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full border-t-8 text-center flex flex-col items-center transform scale-95 transition-all duration-300";
+            
+            if (success) {
+                card.classList.add('border-escolaris-yellow');
+                icon.innerHTML = '<i class="fa-solid fa-circle-check text-green-500"></i>';
+                btn.className = "w-full py-3 bg-escolaris-blueDark hover:bg-escolaris-blueDark/90 text-white font-bold rounded-xl shadow transition-transform transform active:scale-95 text-lg cursor-pointer";
+            } else {
+                card.classList.add('border-escolaris-brick');
+                icon.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-500"></i>';
+                btn.className = "w-full py-3 bg-escolaris-orange hover:bg-escolaris-orange/90 text-white font-bold rounded-xl shadow transition-transform transform active:scale-95 text-lg cursor-pointer";
+            }
+
+            titleEl.textContent = title;
+            msgEl.textContent = message;
+            btn.textContent = actionText;
+
+            // Handler del botón
+            btn.onclick = () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                if (actionCallback) actionCallback();
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => {
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }, 10);
+        }
+
+        // Actividad 1: Validación
+        function checkQuestion1(isCorrect) {
+            if (isCorrect) {
+                showFeedback(
+                    true, 
+                    "¡Excelente razonamiento!", 
+                    "¡Identificaste el sujeto correctamente! El sustantivo 'aves' es el núcleo de este elemento sintáctico.", 
+                    "Avanzar al siguiente desafío", 
+                    () => { showSlide(8); }
+                );
+            } else {
+                showFeedback(
+                    false, 
+                    "Inténtalo de nuevo", 
+                    "Esa parte de la oración no representa de quién estamos hablando. Pregúntale de nuevo al verbo: ¿Quiénes volaron?", 
+                    "Intentar de nuevo", 
+                    null
+                );
+            }
+        }
+
+        // Actividad 2 (Mini-Juego Veloz 2): Validación
+        function checkGame(isCorrect) {
+            if (isCorrect) {
+                showFeedback(
+                    true, 
+                    "¡Increíble, eres un genio!", 
+                    "El segmento destacado en amarillo representa el predicado porque contiene la acción principal ('diseñaron') y sus especificaciones.", 
+                    "Continuar aprendiendo", 
+                    () => { showSlide(9); }
+                );
+            } else {
+                showFeedback(
+                    false, 
+                    "Mmm, un pequeño error", 
+                    "El segmento 'diseñaron un satélite inteligente' no es el sujeto porque describe la acción y todo el complemento sintáctico. ¡No te rindas!", 
+                    "Volver a intentar", 
+                    null
+                );
+            }
+        }
+
+        // Repaso final: Trivia interactiva multi-paso
+        const quizData = [
+            {
+                question: "¿Cuál es el núcleo del sujeto en: 'Los pequeños cachorros corren alegremente'?",
+                options: [
+                    { text: "Los", correct: false },
+                    { text: "pequeños", correct: false },
+                    { text: "cachorros", correct: true },
+                    { text: "corren", correct: false }
+                ]
+            },
+            {
+                question: "Identifica el predicado en: 'Mi prima de España escribe cartas hermosas.'",
+                options: [
+                    { text: "escribe cartas hermosas.", correct: true },
+                    { text: "Mi prima de España", correct: false },
+                    { text: "Mi prima", correct: false },
+                    { text: "escribe", correct: false }
+                ]
+            },
+            {
+                question: "¿Cuál de estas oraciones posee la concordancia gramatical correcta?",
+                options: [
+                    { text: "Los niños juega en el jardín de la escuela.", correct: false },
+                    { text: "La astronauta viajaron al espacio exterior.", correct: false },
+                    { text: "Nuestros abuelos cantan canciones tradicionales guatemaltecas.", correct: true },
+                    { text: "El perro corren alegremente.", correct: false }
+                ]
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        function initQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const progress = document.getElementById('quiz-progress');
+            const scoreDisplay = document.getElementById('quiz-score');
+            const questionBox = document.getElementById('quiz-question-box');
+            const optionsBox = document.getElementById('quiz-options');
+
+            progress.textContent = `Pregunta ${currentQuizIndex + 1} de 3`;
+            scoreDisplay.textContent = `Aciertos: ${quizScore}/3`;
+
+            const currentQ = quizData[currentQuizIndex];
+            questionBox.innerHTML = `
+                <p class="text-gray-500 text-sm mb-2">Pregunta de opción múltiple:</p>
+                <h3 class="text-xl sm:text-2xl font-bold text-escolaris-blueDark leading-relaxed">
+                    ${currentQ.question}
+                </h3>
+            `;
+
+            optionsBox.innerHTML = '';
+            currentQ.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "p-4 bg-gray-50 hover:bg-escolaris-orange/10 border-2 border-gray-200 hover:border-escolaris-orange rounded-xl text-left font-semibold text-gray-700 transition-all duration-200 flex items-center justify-between";
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <i class="fa-regular fa-circle text-gray-300"></i>
+                `;
+                btn.onclick = () => handleQuizAnswer(opt.correct);
+                optionsBox.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(isCorrect) {
+            if (isCorrect) {
+                quizScore++;
+                showFeedback(
+                    true, 
+                    "¡Excelente respuesta!", 
+                    "¡Correcto! Tienes una comprensión fantástica del sujeto y el predicado.", 
+                    currentQuizIndex < 2 ? "Siguiente pregunta" : "Terminar examen", 
+                    () => {
+                        advanceQuiz();
+                    }
+                );
+            } else {
+                showFeedback(
+                    false, 
+                    "Eso no fue del todo correcto", 
+                    "Analiza la oración nuevamente prestando atención a la acción principal o el núcleo.", 
+                    "Intentar esta pregunta de nuevo", 
+                    null
+                );
+            }
+        }
+
+        function advanceQuiz() {
+            if (currentQuizIndex < 2) {
+                currentQuizIndex++;
+                renderQuizQuestion();
+            } else {
+                // Final de la trivia
+                showFeedback(
+                    true, 
+                    "¡Felicidades, examen terminado!", 
+                    `Lograste responder todas las preguntas correctamente para el repaso de Colegio Escolaris. Tu puntaje fue de ${quizScore}/3.`, 
+                    "Ver mis logros finales", 
+                    () => { showSlide(11); }
+                );
+            }
+        }
+
+        // Metacognición interactiva (Tarjetas giratorias de reflexión mental)
+        const metacognitionFlips = {
+            'meta-1': {
+                clicked: false,
+                text: "Hoy descubrí cómo descomponer cualquier oración de forma rápida usando preguntas estratégicas."
+            },
+            'meta-2': {
+                clicked: false,
+                text: "Me costó diferenciar el núcleo a veces, pero con la práctica sistemática y reintentos lo logré."
+            },
+            'meta-3': {
+                clicked: false,
+                text: "Utilizaré esto para redactar mis tareas y comunicarme claramente con mis compañeros y profesores."
+            }
+        };
+
+        function flipCard(cardId) {
+            const cardData = metacognitionFlips[cardId];
+            const cardEl = document.getElementById(cardId);
+            const textEl = document.getElementById(`${cardId}-text`);
+
+            if (!cardData.clicked) {
+                cardEl.classList.remove('bg-white');
+                cardEl.classList.add('bg-escolaris-blueDark', 'text-white', 'scale-105');
+                // Quitar clases de bordes decorativos
+                cardEl.classList.remove('border-escolaris-orange', 'border-escolaris-blueDark', 'border-escolaris-yellow');
+                cardEl.classList.add('border-white');
+
+                // Mostrar el texto de reflexión de forma nítida
+                textEl.textContent = cardData.text;
+                textEl.className = "text-xs text-escolaris-yellow font-bold mt-2 leading-relaxed";
+                cardData.clicked = true;
+            } else {
+                // Restaurar estado inicial
+                cardEl.classList.add('bg-white');
+                cardEl.classList.remove('bg-escolaris-blueDark', 'text-white', 'scale-105', 'border-white');
+                
+                if (cardId === 'meta-1') {
+                    cardEl.classList.add('border-escolaris-orange');
+                    textEl.textContent = "Toca para descubrir tu progreso intelectual.";
+                } else if (cardId === 'meta-2') {
+                    cardEl.classList.add('border-escolaris-blueDark');
+                    textEl.textContent = "Toca para reflexionar sobre los desafíos.";
+                } else if (cardId === 'meta-3') {
+                    cardEl.classList.add('border-escolaris-yellow');
+                    textEl.textContent = "Toca para visualizar la aplicación de hoy.";
+                }
+                textEl.className = "text-xs text-gray-500 font-medium";
+                cardData.clicked = false;
+            }
+        }
+    </script>
+</body>
+</html>
